@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--fuente-texto);
+  --font-mono: var(--fuente-texto);
+  --font-heading: var(--fuente-titulos);
+  --font-logo: var(--fuente-logo);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Crema, negro y bordó de las publicaciones de @berdespina. */
+:root {
+  --background: #f5ece3;
+  --foreground: #1b1412;
+  --card: #fbf6f0;
+  --card-foreground: #1b1412;
+  --popover: #fbf6f0;
+  --popover-foreground: #1b1412;
+  --primary: #2b1d18;
+  --primary-foreground: #fbf6f0;
+  --secondary: #eadccf;
+  --secondary-foreground: #1b1412;
+  --muted: #eadccf;
+  --muted-foreground: #68554a;
+  --accent: #eadccf;
+  --accent-foreground: #1b1412;
+  --destructive: #9b1c2b;
+  --border: #dccabb;
+  --input: #8f7a6c;
+  --ring: #7c2331;
+  --brand: #7c2331;
+  --radius: 0.125rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* El componente del perchero queda intacto: el estilo de marca se aplica desde afuera. */
+.perchero > header {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+.perchero > header h2 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* Puntos del perchero en celular: se ven igual, pero cada uno se puede tocar en 24 × 24 px (WCAG 2.5.8). */
+.perchero [role="group"][aria-label="Mostrar"] {
+  gap: 1.125rem;
+  z-index: 11;
+}
+.perchero [role="group"][aria-label="Mostrar"] > button {
+  position: relative;
+}
+.perchero [role="group"][aria-label="Mostrar"] > button::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
